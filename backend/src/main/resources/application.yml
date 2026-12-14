@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: digital-teaching-system-backend
+  main:
+    allow-bean-definition-overriding: true
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:study_system}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&defaultAuthenticationPlugin=caching_sha2_password
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    ignore-migration-patterns:
+      - "*:missing"
+    locations: classpath:db/migration
+    encoding: UTF-8
+
+server:
+  port: 8081
+  servlet:
+    context-path: /
+
+api:
+  prefix: /api
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:DigitalTeachingSystem-Innovation-2026-DevKey}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}
+
+logging:
+  level:
+    root: INFO
+    com.study_system: INFO
+    org.hibernate.SQL: WARN
+    org.flywaydb: INFO
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method

@@ -1,0 +1,47 @@
+{
+    "name": "teacher-system-e2e-tests",
+    "version": "1.0.0",
+    "description": "教师端智慧教学系统端到端自动化测试",
+    "private": true,
+    "scripts": {
+        "test": "npx playwright test",
+        "test:chromium": "npx playwright test --project=chromium",
+        "test:firefox": "npx playwright test --project=firefox",
+        "test:webkit": "npx playwright test --project=webkit",
+        "test:mobile": "npx playwright test --project=mobile-chrome --project=mobile-safari",
+        "test:headed": "npx playwright test --headed",
+        "test:debug": "npx playwright test --debug",
+        "test:ui": "npx playwright test --ui",
+        "test:properties": "npx playwright test --grep=\"Property\"",
+        "test:unit": "npx playwright test --grep=\"Unit\"",
+        "test:smoke": "npx playwright test --grep=\"@smoke\"",
+        "test:regression": "npx playwright test --grep=\"@regression\"",
+        "install:browsers": "npx playwright install",
+        "install:deps": "npx playwright install-deps",
+        "report": "npx playwright show-report reports/html",
+        "report:json": "node -e \"console.log(JSON.stringify(require('./reports/json/results.json'), null, 2))\"",
+        "report:custom": "node reporting/report-generator.js --input reports/json/results.json --outDir reports/custom",
+        "report:custom:open": "node -e \"require('child_process').exec('cmd /c start reports\\\\custom\\\\report.html')\"",
+        "codegen": "npx playwright codegen http://localhost:5173",
+        "setup": "npm install && npx playwright install",
+        "clean": "rimraf reports/html/* reports/json/* reports/junit/* reports/screenshots/* test-results/*"
+    },
+    "keywords": [
+        "e2e",
+        "playwright",
+        "testing",
+        "automation"
+    ],
+    "dependencies": {
+        "study_system": "file:.."
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.48.0",
+        "@types/node": "^20.10.0",
+        "dotenv": "^16.3.0",
+        "fast-check": "^3.15.0",
+        "mysql2": "^3.6.0",
+        "rimraf": "^5.0.0",
+        "typescript": "^5.3.0"
+    }
+}

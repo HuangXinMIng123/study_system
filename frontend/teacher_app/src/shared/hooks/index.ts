@@ -1,0 +1,1 @@
+export { useOptimizedInput } from './useOptimizedInput';

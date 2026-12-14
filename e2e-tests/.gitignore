@@ -1,0 +1,37 @@
+# Test results and reports
+reports/
+test-results/
+playwright-report/
+
+# Screenshots and videos
+*.png
+*.jpg
+*.mp4
+*.webm
+
+# Playwright
+.playwright/
+
+# Node modules
+node_modules/
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keep directory structure
+!reports/.gitkeep
+!reports/html/.gitkeep
+!reports/json/.gitkeep
+!reports/screenshots/.gitkeep
